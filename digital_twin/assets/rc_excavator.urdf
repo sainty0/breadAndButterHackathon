@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rc_excavator">
+  <!--Photo-derived geometry. Masses, joint ranges and ratings are estimates.-->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.038" rpy="0 0 0" />
+      <mass value="0.5" />
+      <inertia ixx="0.001867875" iyy="0.00350104167" izz="0.00490016667" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="base_link_0">
+      <geometry>
+        <mesh filename="meshes/base_link_0.obj" />
+      </geometry>
+      <material name="base_link_0">
+        <color rgba="0.085 0.1 0.13 1" />
+      </material>
+    </visual>
+    <visual name="base_link_1">
+      <geometry>
+        <mesh filename="meshes/base_link_1.obj" />
+      </geometry>
+      <material name="base_link_1">
+        <color rgba="0.066 0.074 0.085 1" />
+      </material>
+    </visual>
+    <visual name="base_link_2">
+      <geometry>
+        <mesh filename="meshes/base_link_2.obj" />
+      </geometry>
+      <material name="base_link_2">
+        <color rgba="0.12 0.13 0.15 1" />
+      </material>
+    </visual>
+    <visual name="base_link_3">
+      <geometry>
+        <mesh filename="meshes/base_link_3.obj" />
+      </geometry>
+      <material name="base_link_3">
+        <color rgba="0.22 0.25 0.29 1" />
+      </material>
+    </visual>
+    <collision name="base_link_collision_0">
+      <origin xyz="0 0.078 0.038" rpy="0 0 0" />
+      <geometry>
+        <box size="0.276 0.042 0.073" />
+      </geometry>
+    </collision>
+    <collision name="base_link_collision_1">
+      <origin xyz="0 -0.078 0.038" rpy="0 0 0" />
+      <geometry>
+        <box size="0.276 0.042 0.073" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="upper_body">
+    <inertial>
+      <origin xyz="-0.034 0 0.043" rpy="0 0 0" />
+      <mass value="0.16" />
+      <inertia ixx="0.000461333333" iyy="0.00106266667" izz="0.00120133333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="upper_body_0">
+      <geometry>
+        <mesh filename="meshes/upper_body_0.obj" />
+      </geometry>
+      <material name="upper_body_0">
+        <color rgba="0.085 0.1 0.13 1" />
+      </material>
+    </visual>
+    <visual name="upper_body_1">
+      <geometry>
+        <mesh filename="meshes/upper_body_1.obj" />
+      </geometry>
+      <material name="upper_body_1">
+        <color rgba="0.95 0.6 0.12 1" />
+      </material>
+    </visual>
+    <visual name="upper_body_2">
+      <geometry>
+        <mesh filename="meshes/upper_body_2.obj" />
+      </geometry>
+      <material name="upper_body_2">
+        <color rgba="0.22 0.25 0.29 1" />
+      </material>
+    </visual>
+    <visual name="upper_body_3">
+      <geometry>
+        <mesh filename="meshes/upper_body_3.obj" />
+      </geometry>
+      <material name="upper_body_3">
+        <color rgba="0.3 0.4 0.48 1" />
+      </material>
+    </visual>
+    <visual name="upper_body_4">
+      <geometry>
+        <mesh filename="meshes/upper_body_4.obj" />
+      </geometry>
+      <material name="upper_body_4">
+        <color rgba="0.74 0.42 0.065 1" />
+      </material>
+    </visual>
+    <collision name="upper_body_collision_0">
+      <origin xyz="-0.022 0 0.031" rpy="0 0 0" />
+      <geometry>
+        <box size="0.245 0.148 0.035" />
+      </geometry>
+    </collision>
+    <collision name="upper_body_collision_1">
+      <origin xyz="0.03 0.043 0.085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.052 0.066" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="boom">
+    <inertial>
+      <origin xyz="0.108 0 0.039" rpy="0 0 0" />
+      <mass value="0.075" />
+      <inertia ixx="5.9425e-05" iyy="0.0004084" izz="0.000371025" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="boom_0">
+      <geometry>
+        <mesh filename="meshes/boom_0.obj" />
+      </geometry>
+      <material name="boom_0">
+        <color rgba="0.95 0.6 0.12 1" />
+      </material>
+    </visual>
+    <visual name="boom_1">
+      <geometry>
+        <mesh filename="meshes/boom_1.obj" />
+      </geometry>
+      <material name="boom_1">
+        <color rgba="0.085 0.1 0.13 1" />
+      </material>
+    </visual>
+    <visual name="boom_2">
+      <geometry>
+        <mesh filename="meshes/boom_2.obj" />
+      </geometry>
+      <material name="boom_2">
+        <color rgba="0.53 0.58 0.62 1" />
+      </material>
+    </visual>
+    <collision name="boom_collision_0">
+      <origin xyz="0.038 0 0.024" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095 0.038 0.047" />
+      </geometry>
+    </collision>
+    <collision name="boom_collision_1">
+      <origin xyz="0.165 0 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.135 0.038 0.041" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="stick">
+    <inertial>
+      <origin xyz="0.007 0 -0.055" rpy="0 0 0" />
+      <mass value="0.04" />
+      <inertia ixx="5.82433333e-05" iyy="6.07766667e-05" izz="9.79333333e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="stick_0">
+      <geometry>
+        <mesh filename="meshes/stick_0.obj" />
+      </geometry>
+      <material name="stick_0">
+        <color rgba="0.95 0.6 0.12 1" />
+      </material>
+    </visual>
+    <visual name="stick_1">
+      <geometry>
+        <mesh filename="meshes/stick_1.obj" />
+      </geometry>
+      <material name="stick_1">
+        <color rgba="0.085 0.1 0.13 1" />
+      </material>
+    </visual>
+    <visual name="stick_2">
+      <geometry>
+        <mesh filename="meshes/stick_2.obj" />
+      </geometry>
+      <material name="stick_2">
+        <color rgba="0.53 0.58 0.62 1" />
+      </material>
+    </visual>
+    <collision name="stick_collision_0">
+      <origin xyz="0.003 0 -0.054" rpy="0 0 0" />
+      <geometry>
+        <box size="0.039 0.032 0.124" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="bucket">
+    <inertial>
+      <origin xyz="-0.026 0 -0.026" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="2.03725e-05" iyy="3.31225e-05" izz="3.725e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="bucket_0">
+      <geometry>
+        <mesh filename="meshes/bucket_0.obj" />
+      </geometry>
+      <material name="bucket_0">
+        <color rgba="0.22 0.25 0.29 1" />
+      </material>
+    </visual>
+    <visual name="bucket_1">
+      <geometry>
+        <mesh filename="meshes/bucket_1.obj" />
+      </geometry>
+      <material name="bucket_1">
+        <color rgba="0.53 0.58 0.62 1" />
+      </material>
+    </visual>
+    <visual name="bucket_2">
+      <geometry>
+        <mesh filename="meshes/bucket_2.obj" />
+      </geometry>
+      <material name="bucket_2">
+        <color rgba="0.085 0.1 0.13 1" />
+      </material>
+    </visual>
+    <collision name="bucket_collision_0">
+      <origin xyz="-0.02 0 -0.043" rpy="0 0 0" />
+      <geometry>
+        <box size="0.083 0.064 0.012" />
+      </geometry>
+    </collision>
+    <collision name="bucket_collision_1">
+      <origin xyz="0.014 0 -0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.06 0.042" />
+      </geometry>
+    </collision>
+    <collision name="bucket_collision_2">
+      <origin xyz="-0.027 0.031 -0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.073 0.004 0.037" />
+      </geometry>
+    </collision>
+    <collision name="bucket_collision_3">
+      <origin xyz="-0.027 -0.031 -0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.073 0.004 0.037" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="slew" type="revolute">
+    <parent link="base_link" />
+    <child link="upper_body" />
+    <origin xyz="0.015 0 0.076" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.9670597283903604" upper="2.9670597283903604" effort="1.2" velocity="1.8" />
+    <dynamics damping="0.025" friction="0" />
+  </joint>
+  <joint name="boom_pitch" type="revolute">
+    <parent link="upper_body" />
+    <child link="boom" />
+    <origin xyz="0.071 0 0.046" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.0471975511965976" upper="0.3665191429188092" effort="1.1" velocity="1.6" />
+    <dynamics damping="0.025" friction="0" />
+  </joint>
+  <joint name="stick_pitch" type="revolute">
+    <parent link="boom" />
+    <child link="stick" />
+    <origin xyz="0.226 0 0.065" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.1693705988362009" upper="0.9948376736367679" effort="0.6" velocity="1.8" />
+    <dynamics damping="0.025" friction="0" />
+  </joint>
+  <joint name="bucket_curl" type="revolute">
+    <parent link="stick" />
+    <child link="bucket" />
+    <origin xyz="0.014 0 -0.116" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.2217304763960306" upper="1.3089969389957472" effort="0.3" velocity="2.0" />
+    <dynamics damping="0.025" friction="0" />
+  </joint>
+  <link name="tether_mount" />
+  <joint name="tether_mount_fixed" type="fixed">
+    <parent link="boom" />
+    <child link="tether_mount" />
+    <origin xyz="0.184 0 0.071" rpy="0 0 0" />
+  </joint>
+  <link name="boom_imu" />
+  <joint name="boom_imu_fixed" type="fixed">
+    <parent link="boom" />
+    <child link="boom_imu" />
+    <origin xyz="0.137 0.021 0.065" rpy="0 0 0" />
+  </joint>
+  <link name="bucket_tip" />
+  <joint name="bucket_tip_fixed" type="fixed">
+    <parent link="bucket" />
+    <child link="bucket_tip" />
+    <origin xyz="-0.083 0 -0.023" rpy="0 0 0" />
+  </joint>
+</robot>
