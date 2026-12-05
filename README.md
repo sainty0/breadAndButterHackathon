@@ -29,6 +29,26 @@ If your checkout already has an `antioch.yaml`, copy the `digital_twin/assets` s
 
 Use `--stream --set render=true` for a live viewport. In `excavator_load_replay`, the slew, stick and bucket drives hold their neutral targets while the boom responds to the pull. The red line represents the downward tether force at the mount. The scenario applies the equivalent moment at the boom hinge and publishes checks, `summary.json`, and `trajectories.csv`.
 
+## Drive the bucket into a wall
+
+On a Mac, open the local MuJoCo viewer from the repository root:
+
+```bash
+uv run --no-project --python 3.12 --with mujoco==3.17.0 mjpython -m sim.mujoco_wall_contact --view
+```
+
+The window repeats the approach, impact and retreat. Drag to orbit and scroll to zoom. For a headless local run, use `python` in place of `mjpython` and omit `--view`. The local run saves its trace and results under `outputs/mujoco-wall-contact/`.
+
+To run the same wall test in Isaac Sim on Antioch:
+
+```bash
+uv run --no-sync antioch scenario run excavator_wall_contact --no-stream
+```
+
+One position drive lowers the boom toward a fixed PhysX wall. The other three joints hold neutral. The test starts clear, verifies that the bucket makes first contact, and commands the boom back once PhysX reports an impulse. It saves the commanded and measured boom angle, contact time, contacting link and normal impulse. The wall-force column estimates average force over each 120 Hz physics step.
+
+For the physical comparison, use a stationary excavator and a padded stop. If the added servo drives the boom, use the same start and approach in the physical run. If the added servo pulls on the arm as a disturbance, use the excavator's drive for the approach and trigger the pull at the contact pose. Record command, measured boom angle, and contact or pull time on one clock. A load cell lets the team compare force traces too. The wall distance, servo parameters and collision geometry start from estimates.
+
 ## Fit the twin to physical recordings
 
 Use two training CSVs and one separate held-out CSV. Each needs `time_s,target_deg,force_n,angle_deg`. Use a common zero for target and measured angle, start from the horizontal pose at rest, and record downward tether tension as positive newtons. Align all four signals to the same timeline. The local runner resamples to the 120 Hz integration grid. Preserve the real timestamps and sample fast enough to capture the pull itself.
